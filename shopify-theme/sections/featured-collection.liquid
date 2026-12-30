@@ -1,0 +1,34 @@
+{%- liquid
+  assign col = section.settings.collection
+  assign limit = section.settings.limit
+  assign link = col.url | default: routes.all_products_collection_url
+-%}
+<section class="wrap section">
+  <div class="section-head reveal">
+    <h2 class="h-lg">{{ section.settings.title }}</h2>
+    <a class="pill" href="{{ link }}">See All</a>
+  </div>
+  <div class="{% if section.settings.style == 'wide' %}grid-3{% else %}grid-4{% endif %}">
+    {%- if col != blank and col.products_count > 0 -%}
+      {%- for p in col.products limit: limit -%}
+        {%- if section.settings.style == 'wide' -%}{% render 'product-card-wide', p: p %}{%- else -%}{% render 'product-card', p: p %}{%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..limit) -%}
+        {%- if section.settings.style == 'wide' -%}{% render 'product-card-wide', p: blank %}{%- else -%}{% render 'product-card', p: blank %}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Best Seller" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "select", "id": "style", "label": "Card style", "default": "card", "options": [ { "value": "card", "label": "Tall cards (4 per row)" }, { "value": "wide", "label": "Wide cards (3 per row)" } ] },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 }
+  ],
+  "presets": [ { "name": "Featured collection" } ]
+}
+{% endschema %}

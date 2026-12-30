@@ -1,0 +1,14 @@
+{%- if section.settings.text != blank -%}
+  {%- unless section.settings.hide_home and template.name == 'index' -%}
+    <div class="announce"><div class="announce__track">{% render 'marquee', text: section.settings.text, count: 8 %}</div></div>
+  {%- endunless -%}
+{%- endif -%}
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "30% off your first order with code VYBE30 · Free shipping over $100" },
+    { "type": "checkbox", "id": "hide_home", "label": "Hide on home page", "default": true }
+  ]
+}
+{% endschema %}

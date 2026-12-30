@@ -1,0 +1,20 @@
+<section class="wrap section">
+  <div class="perks">
+    {%- for block in section.blocks -%}
+      <div class="perk reveal" {{ block.shopify_attributes }}>{% render 'icon', icon: 'star' %}<b>{{ block.settings.title }}</b><span>{{ block.settings.text }}</span></div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Perks",
+  "max_blocks": 4,
+  "blocks": [
+    { "type": "perk", "name": "Perk", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Free shipping" },
+      { "type": "text", "id": "text", "label": "Text", "default": "On every order over $100" }
+    ] }
+  ],
+  "presets": [ { "name": "Perks", "blocks": [ { "type": "perk" }, { "type": "perk" }, { "type": "perk" }, { "type": "perk" } ] } ]
+}
+{% endschema %}

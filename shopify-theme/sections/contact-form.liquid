@@ -1,0 +1,36 @@
+<section class="wrap" style="padding-bottom:40px">
+  <div class="contact">
+    {%- form 'contact', class: 'form reveal' -%}
+      {%- if form.posted_successfully? -%}<p class="form-msg">Message sent — we reply within a day.</p>{%- endif -%}
+      {%- if form.errors -%}<div class="form-msg form-msg--err">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <label>Name<input required name="contact[name]" autocomplete="name" value="{{ form.name }}"></label>
+      <label>Email<input required type="email" name="contact[email]" autocomplete="email" value="{{ form.email }}"></label>
+      <label>Order number <span class="muted">(optional)</span><input name="contact[order]"></label>
+      <label>Message<textarea required rows="5" name="contact[body]">{{ form.body }}</textarea></label>
+      <button class="btn" type="submit">Send message</button>
+    {%- endform -%}
+    <div id="faq" class="reveal">
+      <h2 class="h-md">{{ section.settings.faq_title }}</h2>
+      {%- for block in section.blocks -%}
+        <details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.q }}</summary><p>{{ block.settings.a }}</p></details>
+      {%- endfor -%}
+      {%- if section.settings.hours != blank -%}<p class="muted" style="margin-top:14px">{{ section.settings.hours }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Contact form + FAQ",
+  "settings": [
+    { "type": "text", "id": "faq_title", "label": "FAQ heading", "default": "Quick answers" },
+    { "type": "text", "id": "hours", "label": "Support hours", "default": "Support hours: Mon–Fri, 9am–6pm." }
+  ],
+  "blocks": [
+    { "type": "faq", "name": "Question", "settings": [
+      { "type": "text", "id": "q", "label": "Question", "default": "How long does shipping take?" },
+      { "type": "textarea", "id": "a", "label": "Answer", "default": "Orders ship in 1–2 business days. Standard delivery takes 3–5 days." }
+    ] }
+  ],
+  "presets": [ { "name": "Contact form + FAQ", "blocks": [ { "type": "faq" }, { "type": "faq" } ] } ]
+}
+{% endschema %}

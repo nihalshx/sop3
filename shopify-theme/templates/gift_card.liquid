@@ -1,0 +1,22 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gift card — {{ shop.name }}</title>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <div class="password">
+      <div>
+        <p class="eyebrow" style="color:#ffd400">Gift card</p>
+        <h1 class="h-xl">{{ gift_card.balance | money }}</h1>
+        {%- if gift_card.expired -%}<p>This gift card has expired.</p>{%- endif -%}
+        <p class="offer__code" style="margin:20px auto;max-width:360px;color:#0b0b0b"><b style="font-size:20px">{{ gift_card.code | format_code }}</b></p>
+        <a class="btn btn--light" href="{{ shop.url }}">Start shopping</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant Price,Variant Compare At Price,Variant Inventory Policy,Variant Fulfillment Service,Variant Requires Shipping,Variant Taxable,Image Src,Image Position,Image Alt Text,Status
+daisy-shirt,"Daisy Shirt","<p>An oversized corduroy overshirt with dropped shoulders and deep patch pockets. Wear it buttoned as a shirt or open as a light jacket.</p>",VYBE,Outerwear,"women, new",TRUE,Size,XS,58.00,,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/daisy-shirt.webp,1,"Daisy Shirt",active
+daisy-shirt,,,,,,,,S,58.00,,continue,manual,TRUE,TRUE,,,,
+daisy-shirt,,,,,,,,M,58.00,,continue,manual,TRUE,TRUE,,,,
+daisy-shirt,,,,,,,,L,58.00,,continue,manual,TRUE,TRUE,,,,
+daisy-shirt,,,,,,,,XL,58.00,,continue,manual,TRUE,TRUE,,,,
+rei-blue-jacket,"Rei Blue Jacket","<p>A washed-denim puffer with a roomy hood and oversized flap pockets. Light fill, big shape.</p>",VYBE,Outerwear,"women, new",TRUE,Size,XS,67.00,,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/rei-blue-jacket.webp,1,"Rei Blue Jacket",active
+rei-blue-jacket,,,,,,,,S,67.00,,continue,manual,TRUE,TRUE,,,,
+rei-blue-jacket,,,,,,,,M,67.00,,continue,manual,TRUE,TRUE,,,,
+rei-blue-jacket,,,,,,,,L,67.00,,continue,manual,TRUE,TRUE,,,,
+rei-blue-jacket,,,,,,,,XL,67.00,,continue,manual,TRUE,TRUE,,,,
+rozz-jacket,"Rozz Jacket","<p>A clean suede-touch bomber in deep olive brown with ribbed collar, cuffs and hem.</p>",VYBE,Outerwear,"men, new",TRUE,Size,XS,55.00,,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/rozz-jacket.webp,1,"Rozz Jacket",active
+rozz-jacket,,,,,,,,S,55.00,,continue,manual,TRUE,TRUE,,,,
+rozz-jacket,,,,,,,,M,55.00,,continue,manual,TRUE,TRUE,,,,
+rozz-jacket,,,,,,,,L,55.00,,continue,manual,TRUE,TRUE,,,,
+rozz-jacket,,,,,,,,XL,55.00,,continue,manual,TRUE,TRUE,,,,
+molly-jacket,"Molly Jacket","<p>A cropped boucle jacket in camel with contrast black trim. Polished up top, relaxed everywhere else.</p>",VYBE,Outerwear,"women, best-seller, sale",TRUE,Size,XS,48.00,64.00,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/molly-jacket.webp,1,"Molly Jacket",active
+molly-jacket,,,,,,,,S,48.00,64.00,continue,manual,TRUE,TRUE,,,,
+molly-jacket,,,,,,,,M,48.00,64.00,continue,manual,TRUE,TRUE,,,,
+molly-jacket,,,,,,,,L,48.00,64.00,continue,manual,TRUE,TRUE,,,,
+molly-jacket,,,,,,,,XL,48.00,64.00,continue,manual,TRUE,TRUE,,,,
+pop-star-neon-jacket,"Pop Star Neon Jacket","<p>Neon lime with western fringe across the sleeves. Built for the front row and the stage.</p>",VYBE,Outerwear,"women, best-seller",TRUE,Size,XS,70.00,,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/pop-star-neon-jacket.webp,1,"Pop Star Neon Jacket",active
+pop-star-neon-jacket,,,,,,,,S,70.00,,continue,manual,TRUE,TRUE,,,,
+pop-star-neon-jacket,,,,,,,,M,70.00,,continue,manual,TRUE,TRUE,,,,
+pop-star-neon-jacket,,,,,,,,L,70.00,,continue,manual,TRUE,TRUE,,,,
+pop-star-neon-jacket,,,,,,,,XL,70.00,,continue,manual,TRUE,TRUE,,,,
+gaby-half-zipped,"Gaby Half-Zipped","<p>A cloud-soft sherpa pullover with a stand collar and half zip. The one you will not take off.</p>",VYBE,Outerwear,"women, best-seller, sale",TRUE,Size,XS,45.00,60.00,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/gaby-half-zipped.webp,1,"Gaby Half-Zipped",active
+gaby-half-zipped,,,,,,,,S,45.00,60.00,continue,manual,TRUE,TRUE,,,,
+gaby-half-zipped,,,,,,,,M,45.00,60.00,continue,manual,TRUE,TRUE,,,,
+gaby-half-zipped,,,,,,,,L,45.00,60.00,continue,manual,TRUE,TRUE,,,,
+gaby-half-zipped,,,,,,,,XL,45.00,60.00,continue,manual,TRUE,TRUE,,,,
+smith-sweatshirt,"Smith Sweatshirt","<p>Heavyweight charcoal fleece with a hand-finished paint splatter print. No two are exactly alike.</p>",VYBE,Outerwear,"women, best-seller",TRUE,Size,XS,39.00,,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/smith-sweatshirt.webp,1,"Smith Sweatshirt",active
+smith-sweatshirt,,,,,,,,S,39.00,,continue,manual,TRUE,TRUE,,,,
+smith-sweatshirt,,,,,,,,M,39.00,,continue,manual,TRUE,TRUE,,,,
+smith-sweatshirt,,,,,,,,L,39.00,,continue,manual,TRUE,TRUE,,,,
+smith-sweatshirt,,,,,,,,XL,39.00,,continue,manual,TRUE,TRUE,,,,
+kato-windbreaker,"Kato Windbreaker","<p>A cobalt shell that shrugs off wind and light rain. Packable hood, two-way zip, zero fuss.</p>",VYBE,Outerwear,"men, featured",TRUE,Size,XS,62.00,,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/kato-windbreaker.webp,1,"Kato Windbreaker",active
+kato-windbreaker,,,,,,,,S,62.00,,continue,manual,TRUE,TRUE,,,,
+kato-windbreaker,,,,,,,,M,62.00,,continue,manual,TRUE,TRUE,,,,
+kato-windbreaker,,,,,,,,L,62.00,,continue,manual,TRUE,TRUE,,,,
+kato-windbreaker,,,,,,,,XL,62.00,,continue,manual,TRUE,TRUE,,,,
+dex-varsity-bomber,"Dex Varsity Bomber","<p>Cream body, black striped sleeves and a chenille chest patch. A campus classic cut slightly oversized.</p>",VYBE,Outerwear,"men, featured, sale",TRUE,Size,XS,84.00,105.00,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/dex-varsity-bomber.webp,1,"Dex Varsity Bomber",active
+dex-varsity-bomber,,,,,,,,S,84.00,105.00,continue,manual,TRUE,TRUE,,,,
+dex-varsity-bomber,,,,,,,,M,84.00,105.00,continue,manual,TRUE,TRUE,,,,
+dex-varsity-bomber,,,,,,,,L,84.00,105.00,continue,manual,TRUE,TRUE,,,,
+dex-varsity-bomber,,,,,,,,XL,84.00,105.00,continue,manual,TRUE,TRUE,,,,
+finn-cardigan,"Finn Cardigan","<p>A chunky emerald knit cardigan with horn-look buttons. Soft enough for Sunday, sharp enough for Monday.</p>",VYBE,Outerwear,"men, featured",TRUE,Size,XS,52.00,,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/finn-cardigan.webp,1,"Finn Cardigan",active
+finn-cardigan,,,,,,,,S,52.00,,continue,manual,TRUE,TRUE,,,,
+finn-cardigan,,,,,,,,M,52.00,,continue,manual,TRUE,TRUE,,,,
+finn-cardigan,,,,,,,,L,52.00,,continue,manual,TRUE,TRUE,,,,
+finn-cardigan,,,,,,,,XL,52.00,,continue,manual,TRUE,TRUE,,,,
+nova-moto-jacket,"Nova Moto Jacket","<p>A cropped vegan-leather moto with asymmetric zip and polished hardware.</p>",VYBE,Outerwear,"women, featured, sale",TRUE,Size,XS,96.00,120.00,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/nova-moto-jacket.webp,1,"Nova Moto Jacket",active
+nova-moto-jacket,,,,,,,,S,96.00,120.00,continue,manual,TRUE,TRUE,,,,
+nova-moto-jacket,,,,,,,,M,96.00,120.00,continue,manual,TRUE,TRUE,,,,
+nova-moto-jacket,,,,,,,,L,96.00,120.00,continue,manual,TRUE,TRUE,,,,
+nova-moto-jacket,,,,,,,,XL,96.00,120.00,continue,manual,TRUE,TRUE,,,,
+milo-puffer-vest,"Milo Puffer Vest","<p>A bright orange puffer vest that keeps small adventurers warm and easy to spot.</p>",VYBE,Outerwear,"kids, new",TRUE,Size,4Y,34.00,,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/milo-puffer-vest.webp,1,"Milo Puffer Vest",active
+milo-puffer-vest,,,,,,,,6Y,34.00,,continue,manual,TRUE,TRUE,,,,
+milo-puffer-vest,,,,,,,,8Y,34.00,,continue,manual,TRUE,TRUE,,,,
+milo-puffer-vest,,,,,,,,10Y,34.00,,continue,manual,TRUE,TRUE,,,,
+milo-puffer-vest,,,,,,,,12Y,34.00,,continue,manual,TRUE,TRUE,,,,
+lila-hoodie,"Lila Hoodie Set","<p>A lilac fleece hoodie paired with a soft washed-denim jacket. Sold together, worn everywhere.</p>",VYBE,Outerwear,"kids, sale",TRUE,Size,4Y,42.00,56.00,continue,manual,TRUE,TRUE,https://vybe-storefront-iota.vercel.app/img/lila-hoodie.webp,1,"Lila Hoodie Set",active
+lila-hoodie,,,,,,,,6Y,42.00,56.00,continue,manual,TRUE,TRUE,,,,
+lila-hoodie,,,,,,,,8Y,42.00,56.00,continue,manual,TRUE,TRUE,,,,
+lila-hoodie,,,,,,,,10Y,42.00,56.00,continue,manual,TRUE,TRUE,,,,
+lila-hoodie,,,,,,,,12Y,42.00,56.00,continue,manual,TRUE,TRUE,,,,

@@ -1,0 +1,44 @@
+[
+  { "name": "theme_info", "theme_name": "VYBE", "theme_version": "1.0.0", "theme_author": "VYBE Studio", "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes", "theme_support_url": "https://help.shopify.com" },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "grad_1", "label": "Gradient start", "default": "#a51d2d" },
+      { "type": "color", "id": "grad_2", "label": "Gradient middle", "default": "#c9523c" },
+      { "type": "color", "id": "grad_3", "label": "Gradient end", "default": "#f7934d" },
+      { "type": "color", "id": "accent", "label": "Accent", "default": "#ff7a3c" },
+      { "type": "color", "id": "sale", "label": "Sale badge", "default": "#e02d3c" }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "text", "id": "logo_text", "label": "Logo text", "default": "VYBE" },
+      { "type": "image_picker", "id": "logo", "label": "Logo image (optional)" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Offer popup",
+    "settings": [
+      { "type": "checkbox", "id": "offer_enable", "label": "Show offer popup", "default": true },
+      { "type": "checkbox", "id": "offer_fab", "label": "Show floating offer badge", "default": true },
+      { "type": "text", "id": "offer_code", "label": "Discount code", "default": "VYBE30", "info": "Create this code in Shopify admin > Discounts. The theme applies it to the cart automatically." },
+      { "type": "range", "id": "offer_pct", "label": "Discount shown (%)", "min": 5, "max": 70, "step": 5, "default": 30 },
+      { "type": "text", "id": "offer_eyebrow", "label": "Small heading", "default": "Welcome gift · today only" },
+      { "type": "text", "id": "offer_heading", "label": "Heading", "default": "Your first order is" },
+      { "type": "textarea", "id": "offer_text", "label": "Text", "default": "It even stacks on sale pieces. Drop your email and the code is yours instantly." },
+      { "type": "image_picker", "id": "offer_image", "label": "Image" },
+      { "type": "range", "id": "offer_delay", "label": "Open after (seconds)", "min": 1, "max": 30, "step": 1, "default": 5 },
+      { "type": "checkbox", "id": "offer_exit", "label": "Also open on exit intent", "default": true },
+      { "type": "checkbox", "id": "offer_timer", "label": "Show countdown to midnight", "default": true },
+      { "type": "url", "id": "offer_link", "label": "Button link after unlock" }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "number", "id": "free_shipping", "label": "Free shipping threshold (store currency)", "default": 100, "info": "Set 0 to hide the progress bar." }
+    ]
+  }
+]

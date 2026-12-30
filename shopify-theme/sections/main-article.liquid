@@ -1,0 +1,11 @@
+<section class="wrap page-head">
+  <p class="crumbs"><a href="{{ blog.url }}">{{ blog.title }}</a> / {{ article.published_at | date: format: 'abbreviated_date' }}</p>
+  <h1 class="h-xl">{{ article.title }}</h1>
+</section>
+<section class="wrap">
+  {%- if article.image -%}<div class="about__hero" style="margin-bottom:32px">{{ article.image | image_url: width: 1800 | image_tag: alt: article.title }}</div>{%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+</section>
+{% schema %}
+{ "name": "Article" }
+{% endschema %}

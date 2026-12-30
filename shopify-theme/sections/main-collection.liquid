@@ -1,0 +1,42 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<section class="wrap page-head">
+  <p class="crumbs"><a href="{{ routes.root_url }}">Home</a> / {{ collection.title }}</p>
+  <h1 class="h-xl">{{ collection.title }}</h1>
+  {%- if collection.description != blank -%}<div class="muted">{{ collection.description }}</div>{%- endif -%}
+</section>
+<section class="wrap">
+  <div class="toolbar">
+    <div class="chips" role="group" aria-label="Collections">
+      {%- for link in section.settings.menu.links -%}
+        <a class="chip" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </div>
+    <label class="sort">Sort
+      <select id="sort-by" aria-label="Sort products">
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        {%- for option in collection.sort_options -%}
+          <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+        {%- endfor -%}
+      </select>
+    </label>
+  </div>
+  <p class="muted" id="count">{{ collection.products_count }} product{% unless collection.products_count == 1 %}s{% endunless %}</p>
+  <div class="grid-4" id="grid">
+    {%- for p in collection.products -%}
+      {% render 'product-card', p: p %}
+    {%- else -%}
+      <div class="empty empty--page" style="grid-column:1/-1"><p>No products here yet.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Browse everything</a></div>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}<nav class="pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
+</section>
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Collection chips menu", "default": "main-menu" },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 16 }
+  ]
+}
+{% endschema %}

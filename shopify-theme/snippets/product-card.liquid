@@ -1,0 +1,33 @@
+{%- comment -%} Vertical product card. Param: p (product or blank for a placeholder) {%- endcomment -%}
+<article class="pcard reveal">
+  {%- if p == blank -%}
+    <div class="pcard__media is-light">{{ 'product-1' | placeholder_svg_tag: 'ph' }}</div>
+    <h3>Product title</h3>
+    <div class="pcard__meta"><span class="stars" aria-hidden="true">★★★★★</span></div>
+    <span class="price">{{ 4800 | money }}</span>
+  {%- else -%}
+    <div class="pcard__media">
+      <a href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+        {%- if p.featured_image -%}
+          {{ p.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 980px) 25vw, 50vw', alt: p.featured_image.alt | default: p.title }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'ph' }}
+        {%- endif -%}
+      </a>
+      {% render 'badges', p: p %}
+      <button class="wish" type="button" data-wish="{{ p.handle }}" aria-label="Save {{ p.title | escape }} to wishlist" aria-pressed="false">{% render 'icon', icon: 'heart' %}</button>
+      {%- if p.available -%}
+        {%- if p.has_only_default_variant -%}
+          <button class="quick" type="button" data-add="{{ p.selected_or_first_available_variant.id }}">Quick add +</button>
+        {%- else -%}
+          <a class="quick" href="{{ p.url }}" style="text-align:center">Choose options</a>
+        {%- endif -%}
+      {%- else -%}
+        <button class="quick" type="button" disabled>Sold out</button>
+      {%- endif -%}
+    </div>
+    <a href="{{ p.url }}"><h3 title="{{ p.title | escape }}">{{ p.title }}</h3></a>
+    <div class="pcard__meta">{% render 'rating', p: p %}</div>
+    {% render 'price', p: p %}
+  {%- endif -%}
+</article>

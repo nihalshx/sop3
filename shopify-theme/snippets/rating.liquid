@@ -1,0 +1,10 @@
+{%- comment -%} Shows stars from the standard reviews.rating metafields when present. {%- endcomment -%}
+{%- assign rating = p.metafields.reviews.rating.value -%}
+{%- if rating != blank -%}
+  {%- assign full = rating.rating | round -%}
+  {%- assign rest = 5 | minus: full -%}
+  <span class="stars" aria-label="{{ rating.rating }} out of 5 stars">{%- for i in (1..full) -%}★{%- endfor -%}<i>{%- if rest > 0 -%}{%- for i in (1..rest) -%}★{%- endfor -%}{%- endif -%}</i></span>
+  <span class="rev">({{ p.metafields.reviews.rating_count.value | default: 0 }} Reviews)</span>
+{%- elsif show_placeholder -%}
+  <span class="stars" aria-hidden="true">★★★★★</span><span class="rev">(New)</span>
+{%- endif -%}

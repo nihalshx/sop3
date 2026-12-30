@@ -1,0 +1,63 @@
+{%- assign menu = section.settings.menu -%}
+<header class="header">
+  <div class="wrap header__in">
+    <button class="icon-btn only-m" type="button" id="menu-btn" aria-label="Open menu">{% render 'icon', icon: 'menu' %}</button>
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: height: 80 | image_tag: alt: shop.name, style: 'height:32px;width:auto' }}
+      {%- else -%}
+        {{ settings.logo_text | default: shop.name }}
+      {%- endif -%}
+    </a>
+    <nav class="nav" aria-label="Main">
+      {%- for link in menu.links -%}
+        <a href="{{ link.url }}" {% if link.current or link.child_current %}aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+    <div class="header__right">
+      {%- if section.settings.show_lang and localization.available_languages.size > 1 -%}
+        {%- form 'localization', class: 'only-d' -%}
+          <label class="lang">{% render 'icon', icon: 'globe' %}<span class="sr">Language</span>
+            <select name="locale_code" onchange="this.form.submit()" style="border:0;background:transparent;font-weight:600">
+              {%- for lang in localization.available_languages -%}
+                <option value="{{ lang.iso_code }}" {% if lang.iso_code == localization.language.iso_code %}selected{% endif %}>{{ lang.iso_code | upcase }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+        {%- endform -%}
+      {%- elsif section.settings.show_lang -%}
+        <span class="lang only-d">{% render 'icon', icon: 'globe' %}<span>{{ request.locale.iso_code | upcase }}</span></span>
+      {%- endif -%}
+      <button class="search-pill" type="button" id="search-btn">{% render 'icon', icon: 'search' %}<span>Search</span></button>
+      {%- if section.settings.wishlist_page != blank -%}
+        <a class="icon-btn" href="{{ section.settings.wishlist_page.url }}" aria-label="Wishlist">{% render 'icon', icon: 'heart' %}<b class="count" id="wish-count" hidden></b></a>
+      {%- endif -%}
+      <a class="icon-btn" id="cart-btn" href="{{ routes.cart_url }}" aria-label="Open bag">{% render 'icon', icon: 'bag' %}<b class="count" id="cart-count" {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</b></a>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <button class="icon-btn mnav__x" type="button" data-close-mnav aria-label="Close menu">{% render 'icon', icon: 'x' %}</button>
+  {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+</div>
+<div class="search" id="search" aria-hidden="true">
+  <div class="search__panel">
+    <form class="search__bar" action="{{ routes.search_url }}" method="get" role="search">
+      {% render 'icon', icon: 'search' %}
+      <input id="search-input" type="search" name="q" placeholder="Search jackets, hoodies, knits…" aria-label="Search products" autocomplete="off">
+      <input type="hidden" name="type" value="product">
+      <button class="icon-btn" type="button" data-close-search aria-label="Close search">{% render 'icon', icon: 'x' %}</button>
+    </form>
+    <div class="search__results" id="search-results"></div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_lang", "label": "Show language", "default": true },
+    { "type": "page", "id": "wishlist_page", "label": "Wishlist page", "info": "Create a page using the 'wishlist' template and pick it here." }
+  ]
+}
+{% endschema %}

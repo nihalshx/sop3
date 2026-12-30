@@ -1,0 +1,8 @@
+<section class="wrap page-head">
+  {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+  <h1 class="h-xl">{{ page.title }}</h1>
+</section>
+{%- if page.content != blank -%}<section class="wrap"><div class="rte reveal">{{ page.content }}</div></section>{%- endif -%}
+{% schema %}
+{ "name": "Page", "settings": [ { "type": "text", "id": "eyebrow", "label": "Small heading" } ] }
+{% endschema %}

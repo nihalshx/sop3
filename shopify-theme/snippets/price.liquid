@@ -1,0 +1,4 @@
+<span class="price">
+  {{ p.price | money }}
+  {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money }}</s>{%- endif -%}
+</span>

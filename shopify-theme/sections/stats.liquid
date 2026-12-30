@@ -1,0 +1,16 @@
+<section class="wrap section">
+  <div class="stats">
+    {%- for block in section.blocks -%}<div class="reveal" {{ block.shopify_attributes }}><b>{{ block.settings.value }}</b><span>{{ block.settings.label }}</span></div>{%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Stats",
+  "max_blocks": 4,
+  "blocks": [ { "type": "stat", "name": "Stat", "settings": [
+    { "type": "text", "id": "value", "label": "Value", "default": "30 days" },
+    { "type": "text", "id": "label", "label": "Label", "default": "free returns" }
+  ] } ],
+  "presets": [ { "name": "Stats", "blocks": [ { "type": "stat" }, { "type": "stat" }, { "type": "stat" }, { "type": "stat" } ] } ]
+}
+{% endschema %}

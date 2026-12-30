@@ -15,3 +15,8 @@ npm run dev
 ```
 
 Cart, wishlist and promo state live in `localStorage`; checkout is switched off (demo store).
+
+## Shopify theme
+
+The same design as an installable Online Store 2.0 theme is in [`shopify-theme/`](./shopify-theme).
+Install steps, a ready-to-upload zip and demo products are in [`shopify-demo/`](./shopify-demo/README.md).

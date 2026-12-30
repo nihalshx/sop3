@@ -1,0 +1,104 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "Our story"
+      }
+    },
+    "banner": {
+      "type": "promo-banner",
+      "settings": {
+        "eyebrow": "Small drops",
+        "heading": "Made loud.\nWorn louder.",
+        "text": "We design in small drops, cut generous shapes and never apologise for color.",
+        "offer_button": false,
+        "button": "Shop the drop"
+      }
+    },
+    "stats": {
+      "type": "stats",
+      "blocks": {
+        "a": {
+          "type": "stat",
+          "settings": {
+            "value": "Small",
+            "label": "limited-run drops"
+          }
+        },
+        "b": {
+          "type": "stat",
+          "settings": {
+            "value": "1–2 days",
+            "label": "to ship your order"
+          }
+        },
+        "c": {
+          "type": "stat",
+          "settings": {
+            "value": "30 days",
+            "label": "free returns"
+          }
+        },
+        "d": {
+          "type": "stat",
+          "settings": {
+            "value": "3 lines",
+            "label": "men, women and kids"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "perks": {
+      "type": "perks",
+      "blocks": {
+        "a": {
+          "type": "perk",
+          "settings": {
+            "title": "Free shipping",
+            "text": "On every order over $100"
+          }
+        },
+        "b": {
+          "type": "perk",
+          "settings": {
+            "title": "30-day returns",
+            "text": "Changed your mind? Send it back free"
+          }
+        },
+        "c": {
+          "type": "perk",
+          "settings": {
+            "title": "Secure checkout",
+            "text": "Shop Pay, cards and PayPal"
+          }
+        },
+        "d": {
+          "type": "perk",
+          "settings": {
+            "title": "Small drops",
+            "text": "Made in limited runs, never mass-dumped"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "banner",
+    "stats",
+    "perks"
+  ]
+}

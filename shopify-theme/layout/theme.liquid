@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- else -%}
+      <link rel="icon" href="{{ 'vybe-favicon.svg' | asset_url }}">
+    {%- endif -%}
+    <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
+    {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        --g1: {{ settings.grad_1 }}; --g2: {{ settings.grad_2 }}; --g3: {{ settings.grad_3 }};
+        --hot: {{ settings.accent }}; --sale: {{ settings.sale }};
+      }
+    </style>
+    {{ content_for_header }}
+  </head>
+  <body class="template-{{ template.name }}">
+    <a class="sr" href="#main">Skip to content</a>
+    {% sections 'header-group' %}
+    <main id="main">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+    {% render 'cart-drawer' %}
+    {% if settings.offer_enable %}{% render 'offer-popup' %}{% endif %}
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      window.VYBE = {
+        routes: {
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | append: '.js' | json }},
+          cartChange: {{ routes.cart_change_url | append: '.js' | json }},
+          cartGet: {{ routes.cart_url | append: '.js' | json }},
+          root: {{ routes.root_url | json }},
+          all: {{ routes.all_products_collection_url | json }}
+        },
+        moneyFormat: {{ shop.money_format | json }},
+        freeShipping: {{ settings.free_shipping | default: 0 | times: 100 }},
+        offer: {
+          enabled: {{ settings.offer_enable | json }},
+          code: {{ settings.offer_code | json }},
+          pct: {{ settings.offer_pct | json }},
+          delay: {{ settings.offer_delay | json }},
+          exit: {{ settings.offer_exit | json }},
+          designMode: {{ request.design_mode | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+<div class="badges">
+  {%- if p.compare_at_price > p.price -%}
+    {%- assign pct = p.compare_at_price | minus: p.price | times: 100.0 | divided_by: p.compare_at_price | round -%}
+    <span class="badge badge--sale">-{{ pct }}%</span>
+  {%- endif -%}
+  {%- unless p.available -%}<span class="badge">Sold out</span>{%- endunless -%}
+  {%- if p.tags contains 'new' -%}<span class="badge badge--new">New</span>{%- endif -%}
+  {%- if p.tags contains 'best-seller' -%}<span class="badge">Best Seller</span>{%- endif -%}
+</div>

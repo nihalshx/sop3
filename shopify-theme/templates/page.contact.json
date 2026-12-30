@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "Help & contact"
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "q": "How long does shipping take?",
+            "a": "Orders ship in 1–2 business days. Standard delivery takes 3–5 days; express arrives in 1–2."
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "q": "What is your return policy?",
+            "a": "Returns are free within 30 days of delivery, as long as the piece is unworn with tags attached."
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "q": "How do I use my discount code?",
+            "a": "Unlock it from the offer popup and it is added to your bag automatically. You can also type it in at checkout."
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "q": "Do you ship internationally?",
+            "a": "Yes. Duties are shown at checkout before you pay."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "form"
+  ]
+}

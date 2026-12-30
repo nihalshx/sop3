@@ -1,0 +1,88 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign pct = settings.offer_pct
+-%}
+<section class="wrap" data-product>
+  <p class="crumbs"><a href="{{ routes.root_url }}">Home</a> / {% if collection %}<a href="{{ collection.url }}">{{ collection.title }}</a> / {% endif %}{{ product.title }}</p>
+  <div class="pdp">
+    <div class="pdp__gallery">
+      <div class="pdp__main">
+        {%- if product.featured_image -%}
+          {{ v.featured_image | default: product.featured_image | image_url: width: 1400 | image_tag: id: 'pdp-img', loading: 'eager', widths: '500, 800, 1100, 1400', sizes: '(min-width: 980px) 45vw, 100vw' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'ph' }}
+        {%- endif -%}
+        {% render 'badges', p: product %}
+      </div>
+      <div class="pdp__thumbs">
+        {%- for image in product.images limit: 5 -%}
+          <button type="button" data-img="{{ image | image_url: width: 1400 }}" data-image-id="{{ image.id }}" aria-label="View image {{ forloop.index }}" {% if forloop.first %}aria-current="true"{% endif %}>
+            {{ image | image_url: width: 200 | image_tag: loading: 'lazy', alt: image.alt }}
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="pdp__info">
+      <h1 class="h-lg">{{ product.title }}</h1>
+      <div class="pcard__meta" style="padding:0">{% render 'rating', p: product %}</div>
+      <div class="pdp__price" id="pdp-price">
+        <span class="price">{{ v.price | money }}{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money }}</s>{% endif %}</span>
+      </div>
+      {%- if settings.offer_enable and section.settings.show_offer -%}
+        <button class="pdp__offer" type="button" data-open-offer>{% render 'icon', icon: 'star' %}<span>First order? Take <b>{{ pct }}% off</b> with code {{ settings.offer_code }}</span></button>
+      {%- endif -%}
+      {%- if product.description != blank -%}<div class="rte">{{ product.description }}</div>{%- endif -%}
+
+      {%- form 'product', product, id: 'product-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ v.id }}">
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <fieldset class="opt" style="margin-bottom:16px">
+              <legend>{{ option.name }}</legend>
+              <div class="sizes">
+                {%- for value in option.values -%}
+                  <label><input type="radio" name="opt-{{ option.position }}" value="{{ value | escape }}" data-option="{{ option.position }}" {% if option.selected_value == value %}checked{% endif %}><span>{{ value }}</span></label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- endunless -%}
+        <div class="pdp__buy">
+          <div class="qty qty--lg"><button type="button" id="q-minus" aria-label="Decrease quantity">−</button><span id="q">1</span><button type="button" id="q-plus" aria-label="Increase quantity">+</button></div>
+          <input type="hidden" name="quantity" value="1" id="q-input">
+          <button class="btn btn--full" type="submit" id="add" {% unless v.available %}disabled{% endunless %}>{% if v.available %}Add to bag — {{ v.price | money }}{% else %}Sold out{% endif %}</button>
+          <button class="wish" type="button" data-wish="{{ product.handle }}" aria-label="Save to wishlist" aria-pressed="false">{% render 'icon', icon: 'heart' %}</button>
+        </div>
+        {%- if section.settings.dynamic_checkout -%}<div style="margin-top:10px">{{ form | payment_button }}</div>{%- endif -%}
+      {%- endform -%}
+
+      <ul class="pdp__perks">
+        {%- for block in section.blocks -%}{%- if block.type == 'perk' -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}{%- endfor -%}
+      </ul>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'accordion' -%}
+          <details {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.title }}</summary><div class="rte"><p>{{ block.settings.text }}</p></div></details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="sticky-buy" id="sticky-buy"><span><b>{{ product.title }}</b><span class="price">{{ v.price | money }}</span></span><button class="btn" type="submit" form="product-form">Add to bag</button></div>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</section>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_offer", "label": "Show offer strip", "default": true },
+    { "type": "checkbox", "id": "dynamic_checkout", "label": "Show dynamic checkout button", "default": false }
+  ],
+  "blocks": [
+    { "type": "perk", "name": "Perk", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Free 30-day returns" } ] },
+    { "type": "accordion", "name": "Accordion", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Details & fit" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Relaxed, slightly oversized fit — take your usual size." },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ] }
+  ]
+}
+{% endschema %}

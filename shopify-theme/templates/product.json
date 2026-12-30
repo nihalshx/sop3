@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "p1": {
+          "type": "perk",
+          "settings": {
+            "text": "Free shipping over $100"
+          }
+        },
+        "p2": {
+          "type": "perk",
+          "settings": {
+            "text": "Free 30-day returns"
+          }
+        },
+        "p3": {
+          "type": "perk",
+          "settings": {
+            "text": "Ships in 1–2 business days"
+          }
+        },
+        "a1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Details & fit",
+            "text": "Relaxed, slightly oversized fit — take your usual size.",
+            "open": true
+          }
+        },
+        "a2": {
+          "type": "accordion",
+          "settings": {
+            "title": "Materials & care",
+            "text": "Responsibly sourced fabrics. Machine wash cold, inside out. Do not tumble dry."
+          }
+        },
+        "a3": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & returns",
+            "text": "Standard delivery in 3–5 days. Returns are free within 30 days of delivery."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "settings": {}
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

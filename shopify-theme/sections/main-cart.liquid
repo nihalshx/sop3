@@ -1,0 +1,50 @@
+<section class="wrap page-head"><h1 class="h-xl">Your Bag</h1></section>
+<section class="wrap">
+  {%- if cart.item_count == 0 -%}
+    <div class="empty empty--page"><p>Your bag is empty — let’s fix that.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Start shopping</a></div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart">
+      <div class="cart__lines">
+        {%- for item in cart.items -%}
+          <div class="line">
+            <a href="{{ item.url }}" class="line__img">
+              {%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: alt: item.title }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'ph' }}{%- endif -%}
+            </a>
+            <div class="line__info">
+              <a href="{{ item.url }}"><b>{{ item.product.title }}</b></a>
+              {%- unless item.product.has_only_default_variant -%}<span class="muted">{{ item.variant.title }}</span>{%- endunless -%}
+              {%- for d in item.line_level_discount_allocations -%}<span class="drawer__note">{{ d.discount_application.title }} (−{{ d.amount | money }})</span>{%- endfor -%}
+              <div class="qty">
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" aria-label="Decrease quantity" style="width:30px;height:30px;display:grid;place-items:center">−</a>
+                <span>{{ item.quantity }}</span>
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" aria-label="Increase quantity" style="width:30px;height:30px;display:grid;place-items:center">+</a>
+              </div>
+            </div>
+            <div class="line__price">
+              <b>{{ item.final_line_price | money }}</b>
+              <a class="linklike" href="{{ item.url_to_remove }}">Remove</a>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <aside class="cart__sum">
+        <h2>Order summary</h2>
+        {%- if settings.offer_enable -%}
+          <p class="applied" id="cart-code-on" hidden>{% render 'icon', icon: 'star' %} Code <b>{{ settings.offer_code }}</b> will be applied at checkout</p>
+          <button class="linklike" type="button" data-open-offer id="cart-code-off">No code? Get {{ settings.offer_pct }}% off your first order</button>
+        {%- endif -%}
+        <div class="totals">
+          {%- for d in cart.cart_level_discount_applications -%}
+            <div class="totals__disc"><span>{{ d.title }}</span><b>−{{ d.total_allocated_amount | money }}</b></div>
+          {%- endfor -%}
+          <div class="totals__sum"><span>Subtotal</span><b>{{ cart.total_price | money }}</b></div>
+        </div>
+        <p class="muted small">Taxes, shipping and discount codes are calculated at checkout.</p>
+        <button class="btn btn--full" type="submit" name="checkout">Checkout</button>
+      </aside>
+    </form>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

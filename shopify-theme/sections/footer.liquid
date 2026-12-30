@@ -1,0 +1,40 @@
+<footer class="footer">
+  {%- if section.settings.marquee != blank -%}
+    <div class="footer__band"><div class="announce__track">{% render 'marquee', text: section.settings.marquee, count: 14 %}</div></div>
+  {%- endif -%}
+  <div class="wrap footer__grid">
+    <div>
+      <a class="logo logo--inv" href="{{ routes.root_url }}">{{ settings.logo_text | default: shop.name }}</a>
+      <p>{{ section.settings.text }}</p>
+    </div>
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        <h4>{{ block.settings.title }}</h4>
+        {%- for link in block.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      </div>
+    {%- endfor -%}
+    {%- if settings.offer_enable -%}
+      <div><h4>Offer</h4><button class="linklike" type="button" data-open-offer>Get {{ settings.offer_pct }}% off</button></div>
+    {%- endif -%}
+  </div>
+  <div class="wrap footer__base">
+    <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ powered_by_link }}</span>
+    <span>{%- for type in shop.enabled_payment_types -%}{{ type | replace: '_', ' ' | capitalize }}{% unless forloop.last %} · {% endunless %}{%- endfor -%}</span>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "marquee", "label": "Marquee text", "default": "CATCH THE STYLE" },
+    { "type": "textarea", "id": "text", "label": "About text", "default": "Loud outerwear and everyday heavy hitters, made in small drops." }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Menu column", "settings": [
+      { "type": "text", "id": "title", "label": "Heading", "default": "Shop" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+    ] }
+  ]
+}
+{% endschema %}

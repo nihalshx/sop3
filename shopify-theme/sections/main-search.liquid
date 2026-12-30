@@ -1,0 +1,24 @@
+<section class="wrap page-head"><h1 class="h-xl">Search</h1></section>
+<section class="wrap">
+  <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products" aria-label="Search">
+    <input type="hidden" name="type" value="product">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  {%- if search.performed -%}
+    {%- paginate search.results by 16 -%}
+      <p class="muted" id="count">{{ search.results_count }} result{% unless search.results_count == 1 %}s{% endunless %} for “{{ search.terms | escape }}”</p>
+      <div class="grid-4">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}{% render 'product-card', p: item %}{%- endif -%}
+        {%- else -%}
+          <div class="empty empty--page" style="grid-column:1/-1"><p>Nothing matched. Try “jacket” or “hoodie”.</p></div>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<nav class="pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

@@ -1,0 +1,15 @@
+<section class="wrap page-head"><h1 class="h-xl">Collections</h1></section>
+<section class="wrap">
+  <div class="grid-3">
+    {%- for col in collections -%}
+      {%- assign img = col.featured_image | default: col.products.first.featured_image -%}
+      <a class="cat reveal" href="{{ col.url }}">
+        {%- if img != blank -%}{{ img | image_url: width: 900 | image_tag: loading: 'lazy', alt: col.title }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'ph' }}{%- endif -%}
+        <span><b>{{ col.title }}</b>{% render 'icon', icon: 'arrow' %}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Collections list" }
+{% endschema %}

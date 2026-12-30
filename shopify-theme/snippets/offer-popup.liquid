@@ -1,0 +1,50 @@
+{%- liquid
+  assign pct = settings.offer_pct
+  assign code = settings.offer_code
+  assign after_link = settings.offer_link | default: routes.all_products_collection_url
+-%}
+<div class="offer" id="offer" aria-hidden="true">
+  <div class="offer__backdrop" data-close-offer></div>
+  <div class="offer__card" role="dialog" aria-modal="true" aria-labelledby="offer-title">
+    <button class="offer__x" type="button" data-close-offer aria-label="Close offer">×</button>
+    <div class="offer__media">
+      {%- if settings.offer_image != blank -%}
+        {{ settings.offer_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: settings.offer_image.alt }}
+      {%- else -%}
+        <img src="{{ 'vybe-offer.webp' | asset_url }}" alt="Happy shopper holding shopping bags" loading="lazy" width="900" height="1200">
+      {%- endif -%}
+      <div class="offer__burst">{% render 'icon', icon: 'star' %}<span><b>{{ pct }}%</b>OFF</span></div>
+      <div class="offer__strip"><div class="announce__track">{% render 'marquee', text: 'FIRST ORDER OFFER', count: 8 %}</div></div>
+    </div>
+    <div class="offer__body">
+      <div id="offer-step-1">
+        <p class="eyebrow">{{ settings.offer_eyebrow }}</p>
+        <h2 id="offer-title">{{ settings.offer_heading }} <em>{{ pct }}% off</em></h2>
+        <p class="offer__sub">{{ settings.offer_text }}</p>
+        {%- if settings.offer_timer -%}
+          <div class="offer__timer" aria-label="Offer ends in"><span>Ends in</span><div><b id="t-h">00</b><i>hrs</i></div><div><b id="t-m">00</b><i>min</i></div><div><b id="t-s">00</b><i>sec</i></div></div>
+        {%- endif -%}
+        {%- form 'customer', id: 'offer-form', class: 'offer__form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter,offer-popup">
+          <label class="sr" for="offer-email">Email address</label>
+          <input id="offer-email" type="email" name="contact[email]" placeholder="Enter your email" autocomplete="email">
+          <button class="btn btn--full" type="submit">Unlock my {{ pct }}% off</button>
+          <p class="offer__err" id="offer-err" role="alert"></p>
+        {%- endform -%}
+        <ul class="offer__perks"><li>Free 30-day returns</li><li>Secure checkout</li><li>Unsubscribe anytime</li></ul>
+        <button class="offer__no" type="button" data-close-offer>Maybe later</button>
+      </div>
+      <div id="offer-step-2" hidden>
+        <p class="eyebrow">You’re in</p>
+        <h2>Here’s your code</h2>
+        <p class="offer__sub">We added it to your bag — it comes off at checkout. Tap to copy if you want to keep it.</p>
+        <button class="offer__code" type="button" id="offer-copy" aria-label="Copy code {{ code }}"><b>{{ code }}</b><span>Copy</span></button>
+        <a class="btn btn--full" href="{{ after_link }}">Shop now with {{ pct }}% off</a>
+        <button class="offer__no" type="button" data-close-offer>Keep browsing</button>
+      </div>
+    </div>
+  </div>
+</div>
+{%- if settings.offer_fab -%}
+  <button class="fab" type="button" id="offer-fab" aria-label="Open {{ pct }}% off offer">{% render 'icon', icon: 'star' %}<span><b>{{ pct }}%</b>OFF</span></button>
+{%- endif -%}

@@ -1,0 +1,162 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "heading": "Get ready for new season with Vybe",
+            "text": "Vybe brings something new this season, specially designed for every style you need.",
+            "button": "Explore items"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "heading": "Take 30% off your first order",
+            "text": "Unlock your code and stack it on sale pieces while the drop lasts.",
+            "button": "Shop the sale",
+            "g1": "#7a1436",
+            "g2": "#c23a4a",
+            "g3": "#ff8a3c"
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "heading": "Best sellers are back in stock",
+            "text": "The pieces that sold out twice have landed again, in every size.",
+            "button": "Shop best sellers",
+            "g1": "#b02a1a",
+            "g2": "#e0602c",
+            "g3": "#ffb04a"
+          }
+        },
+        "t1": {
+          "type": "thumb",
+          "settings": {
+            "label": "New Arrival"
+          }
+        },
+        "t2": {
+          "type": "thumb",
+          "settings": {
+            "label": "New Arrival"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "t1",
+        "t2"
+      ],
+      "settings": {}
+    },
+    "new": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "New Arrival",
+        "collection": "new-arrival",
+        "style": "wide",
+        "limit": 3
+      }
+    },
+    "best": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Best Seller",
+        "collection": "best-seller",
+        "style": "card",
+        "limit": 4
+      }
+    },
+    "promo": {
+      "type": "promo-banner",
+      "settings": {}
+    },
+    "cats": {
+      "type": "category-tiles",
+      "blocks": {
+        "w": {
+          "type": "tile",
+          "settings": {
+            "collection": "women"
+          }
+        },
+        "m": {
+          "type": "tile",
+          "settings": {
+            "collection": "men"
+          }
+        },
+        "k": {
+          "type": "tile",
+          "settings": {
+            "collection": "kids"
+          }
+        }
+      },
+      "block_order": [
+        "w",
+        "m",
+        "k"
+      ],
+      "settings": {}
+    },
+    "perks": {
+      "type": "perks",
+      "blocks": {
+        "a": {
+          "type": "perk",
+          "settings": {
+            "title": "Free shipping",
+            "text": "On every order over $100"
+          }
+        },
+        "b": {
+          "type": "perk",
+          "settings": {
+            "title": "30-day returns",
+            "text": "Changed your mind? Send it back free"
+          }
+        },
+        "c": {
+          "type": "perk",
+          "settings": {
+            "title": "Secure checkout",
+            "text": "Shop Pay, cards and PayPal"
+          }
+        },
+        "d": {
+          "type": "perk",
+          "settings": {
+            "title": "Small drops",
+            "text": "Made in limited runs, never mass-dumped"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "new",
+    "best",
+    "promo",
+    "cats",
+    "perks",
+    "news"
+  ]
+}
