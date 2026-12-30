@@ -345,7 +345,7 @@ function renderHome() {
     .from('#hero-panel', { clipPath: 'inset(0 0 100% 0)', duration: 1 }, 0.3)
     .from('.hero__model', { yPercent: 18, autoAlpha: 0, duration: 1.2 }, 0.45)
     .from('.thumb', { scale: 0.6, autoAlpha: 0, duration: 0.7, stagger: 0.15, ease: 'back.out(1.8)' }, 1)
-    .from('#hero-copy > *', { y: 30, autoAlpha: 0, duration: 0.6, stagger: 0.1 }, 1)
+    .fromTo('#hero-copy > *', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.1 }, 1)
     .from('.sticker', { scale: 0, rotate: -120, duration: 0.9, ease: 'back.out(1.6)' }, 1.2)
     .from('.dots', { autoAlpha: 0, x: 20, duration: 0.5 }, 1.2);
   gsap.to('.sticker__ring', { rotate: 360, duration: 14, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
